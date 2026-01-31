@@ -12,7 +12,7 @@ from apps.models import Region, District, Category, User, Seller
 # from apps.filters import UserFilterSet, OrderFilterSet
 # from apps.models import Category, Product, User, Order
 # from apps.paginations import CustomPageNumberPagination, CustomCursorPagination
-from apps.serializers import RegionModelSerializer, \
+from apps.serializers.serializers import RegionModelSerializer, \
     DistrictModelSerializer, \
     CategoryModelSerializer, \
     CustomTokenObtainPairSerializer, \
@@ -59,16 +59,7 @@ class UserRegisterCreateAPIView(CreateAPIView):
     serializer_class = UserRegisterModelSerializer
 
 
-#
-# class RegisterAPIView(CreateAPIView):
-#     queryset = User.objects.all()
-#     serializer_class = RegisterModelSerializer
-#
-#     def perform_create(self, serializer):
-#         serializer.save()
-#         # send_email # celery
-#
-#
+
 @extend_schema(tags=['products'])
 class CategoryListCreateAPIView(ListCreateAPIView):
     queryset = Category.objects.all()

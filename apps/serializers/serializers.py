@@ -43,35 +43,31 @@ class UserRegisterModelSerializer(ModelSerializer):
         return attrs
 
 
-#
-#
-# class RegisterModelSerializer(ModelSerializer):
-#     password = CharField(max_length=255, write_only=True)
-#     confirm_password = CharField(max_length=255, write_only=True)
-#
-#     class Meta:
-#         model = User
-#         fields = ['id', 'username', 'phone', 'password', 'confirm_password']
-#
-#     def validate_username(self, value: str):
-#         if not value.isalpha():
-#             raise ValidationError('Invalid username!')
-#         return value
-#
-#     def validate_phone(self, value: str):
-#         if not value.startswith('+') or len(value) != 13:
-#             raise ValidationError('Invalid phone!')
-#         return value
-#
-#     def validate(self, data):
-#         password = data.get('password')
-#         confirm_password = data.pop('confirm_password', None)
-#         if password != confirm_password:
-#             raise ValidationError('Passwords do not match!')
-#         data['password'] = make_password(password)
-#         return data
-#
-#
+
+
+class RegisterModelSerializer(ModelSerializer):
+    password = CharField(max_length=128, write_only=True)
+    confirm_password = CharField(max_length=128, write_only=True)
+
+    class Meta:
+        model = User
+        fields = ['id', 'phone', 'password', 'confirm_password']
+
+
+    def validate_phone(self, value: str):
+        if not value.startswith('+') or len(value) != 13:
+            raise ValidationError('Invalid phone!')
+        return value
+
+    def validate(self, data):
+        password = data.get('password')
+        confirm_password = data.pop('confirm_password', None)
+        if password != confirm_password:
+            raise ValidationError('Passwords do not match!')
+        data['password'] = make_password(password)
+        return data
+
+
 class CategoryModelSerializer(ModelSerializer):
     class Meta:
         model = Category
